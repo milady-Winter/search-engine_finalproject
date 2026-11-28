@@ -9,5 +9,6 @@ class ReaderRegistry{
     std::map<std::string, Factory> formats;
 public:
     ReaderRegistry() = default;
-    void add(std::string s, Factory f);
+    void add(const std::string& s, Factory f);
+    std::unique_ptr<DocumentReader> create(const std::filesystem::path& path) const;
 };
