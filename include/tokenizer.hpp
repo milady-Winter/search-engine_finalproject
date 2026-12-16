@@ -3,5 +3,6 @@
 #include<string>
 
 class Tokenizer{
-    std::map<std::string, int> divide(std::string& d) const;
+public:
+    std::map<std::string, int> divide(const std::string& d) const;
 };

@@ -18,7 +18,7 @@ std::vector<Document> XlsxReader::read(const std::filesystem::path& path) const{
     }
     auto wb = d.workbook();
     auto ws = wb.worksheet(wb.worksheetNames()[0]);
-    uint16_t tid = -1, cid = -1;
+    std::size_t tid = -1, cid = -1;
     for(uint16_t c = 1; c <= ws.columnCount(); c++) {
         XLCellValue v = ws.cell(1, c).value();
         if(v.type() != XLValueType::String) continue; 

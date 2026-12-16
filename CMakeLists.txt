@@ -33,13 +33,22 @@ add_library(search_lib
     src/json_reader.cpp
     src/csv_reader.cpp
     src/xlsx_reader.cpp
+    src/query.cpp
 )
 
 target_include_directories(search_lib PUBLIC include)
 
+FetchContent_Declare(
+    rapidfuzz
+    GIT_REPOSITORY https://github.com/rapidfuzz/rapidfuzz-cpp.git
+    GIT_TAG v3.3.3
+)
+FetchContent_MakeAvailable(rapidfuzz)
+
 target_link_libraries(search_lib PRIVATE
     nlohmann_json::nlohmann_json
     OpenXLSX::OpenXLSX
+    rapidfuzz::rapidfuzz
 )
 
 add_subdirectory(apps)
